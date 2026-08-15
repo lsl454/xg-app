@@ -1,0 +1,137 @@
+:root{
+  --bg:#F4F1EC; --card:#FFFFFF; --line:#E2DCD3; --line2:#CFC7BB;
+  --tx:#2C2A26; --tx2:#6B655C; --tx3:#9A938A;
+  --ok:#3D7A5A; --ok2:#E4F0E8; --no:#B0574A; --no2:#F8E8E5;
+  --ac:#4A6FA5; --ac2:#E8EEF7; --hi:#F6E5BC; --hi2:#7A6320;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:"PingFang SC","Miui","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:17px; line-height:1.85; overscroll-behavior-y:none;
+}
+#app{min-height:100%;padding-bottom:calc(78px + var(--safe-b))}
+.page{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* ---------- 通用 ---------- */
+h1{font-size:25px;font-weight:800;line-height:1.35}
+h2{font-size:19px;font-weight:800;line-height:1.4}
+.kicker{font-size:11.5px;letter-spacing:.24em;color:var(--ac);font-weight:700}
+.top{padding:30px 0 6px}
+.sub{color:var(--tx2);font-size:15px;margin-top:8px;line-height:1.75}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 17px;margin-bottom:16px}
+.em{background:var(--hi);padding:1px 5px;border-radius:4px;font-weight:700;color:var(--tx)}
+.muted{color:var(--tx3);font-size:13.5px;line-height:1.7}
+.btn{width:100%;padding:15px 0;border-radius:13px;border:none;background:var(--tx);color:#fff;
+  font-size:16.5px;font-weight:700;font-family:inherit;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--line2)}
+.btn:disabled{background:var(--line);color:var(--tx3)}
+.btn:active{transform:scale(.985)}
+
+/* ---------- 首页分数条 ---------- */
+.scorebar{display:flex;height:70px;border-radius:11px;overflow:hidden;border:1px solid var(--line);margin-top:4px}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 11px;color:#fff}
+.seg b{font-size:18px;font-weight:800;line-height:1.15}
+.seg span{font-size:11px;opacity:.92;line-height:1.4}
+.s1{background:#3D7A5A;flex:36}.s2{background:#4A8290;flex:18}.s3{background:#4A6FA5;flex:8}
+.s4{background:#EFECE6;color:var(--tx3);flex:38;border-left:1px dashed var(--line2)}
+.s4 b{font-size:13px;color:var(--tx3)}
+.passline{position:relative;height:26px}
+.passline span{position:absolute;left:60%;top:0;height:100%;border-left:2px dashed var(--no);
+  padding-left:8px;font-size:12.5px;color:var(--no);font-weight:700;white-space:nowrap}
+
+.big{font-size:44px;font-weight:800;line-height:1.15;color:var(--ok)}
+.biglab{font-size:12px;letter-spacing:.14em;color:var(--tx3);font-weight:700}
+
+.prog{height:8px;background:#EAE5DD;border-radius:4px;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+
+/* ---------- 学习组列表 ---------- */
+.glist{display:flex;flex-direction:column;gap:11px}
+.gitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px;
+  display:flex;gap:13px;align-items:center}
+.gitem.done{border-color:var(--ok);background:var(--ok2)}
+.gic{flex:0 0 38px;height:38px;border-radius:11px;background:#F0ECE4;color:var(--tx2);
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.gitem.done .gic{background:var(--ok);color:#fff}
+.gtx{flex:1;min-width:0}
+.gtx b{font-size:16.5px;font-weight:700;display:block;line-height:1.4}
+.gtx span{font-size:13px;color:var(--tx3);display:block;line-height:1.5}
+.gar{color:var(--tx3);font-size:19px;flex:0 0 auto}
+
+/* ---------- 配对 ---------- */
+.hintbar{background:var(--ac2);border-radius:11px;padding:11px 13px;font-size:14.5px;
+  color:#3A5580;line-height:1.7;margin-bottom:14px}
+.hintbar b{color:#2C4670}
+.cols{display:flex;gap:9px}
+.col{flex:1;min-width:0}
+.ch{font-size:11px;letter-spacing:.1em;color:var(--tx3);font-weight:800;margin-bottom:8px;text-align:center}
+.it{border:1px solid var(--line);background:#FBFAF8;border-radius:10px;padding:10px 8px;
+  margin-bottom:8px;font-size:14px;line-height:1.45;color:var(--tx2);min-height:60px;
+  display:flex;align-items:center;justify-content:center;text-align:center}
+.it.pick{border-color:var(--ac);background:var(--ac2);color:var(--tx);border-width:1.5px}
+.it.ok{border-color:var(--ok);background:var(--ok2);color:var(--tx)}
+.it.bad{border-color:var(--no);background:var(--no2);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.msg{margin-top:12px;min-height:26px;font-size:14.5px;color:var(--tx2);text-align:center;line-height:1.7}
+.msg b{color:var(--ok)}
+.msg.err b{color:var(--no)}
+
+.take{background:var(--hi);border-radius:12px;padding:14px 15px;font-size:14.5px;color:#5A4A1E;line-height:1.8}
+.take em{font-style:normal;font-weight:800;color:var(--hi2);display:block;font-size:11.5px;
+  letter-spacing:.12em;margin-bottom:5px}
+.fam{margin-top:14px}
+.fam .fh{font-size:12px;color:var(--tx3);letter-spacing:.08em;font-weight:800;margin-bottom:8px}
+.fam .fr{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px;font-size:14.5px;
+  color:var(--tx2);line-height:1.6}
+.fam .fr i{flex:0 0 auto;font-style:normal;background:#EFEBE4;border-radius:6px;padding:1px 8px;
+  font-size:13px;color:var(--tx2);font-weight:700}
+
+/* ---------- 考试 ---------- */
+.opt{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:12px 14px;
+  margin-bottom:9px;font-size:16px;color:var(--tx2);display:flex;gap:10px;line-height:1.6}
+.opt s{text-decoration:none;color:var(--tx3);font-weight:700;flex:0 0 15px}
+.opt.right{background:var(--ok2);border-color:var(--ok);color:var(--tx)}
+.opt.right s{color:var(--ok)}
+.opt.wrong{background:var(--no2);border-color:var(--no)}
+.opt.wrong s{color:var(--no)}
+.opt.dim{opacity:.45}
+.expl{margin-top:12px;background:#FAF8F5;border-left:3px solid var(--ac);border-radius:0 10px 10px 0;
+  padding:12px 14px;font-size:14.5px;color:var(--tx2);line-height:1.75}
+.tag{display:inline-block;background:var(--hi);color:var(--hi2);font-size:11.5px;font-weight:800;
+  padding:2px 9px;border-radius:10px;letter-spacing:.05em;margin-bottom:6px}
+.qbar{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tx3);margin-bottom:10px}
+
+/* ---------- 错题本 ---------- */
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:11px}
+.wq{font-size:15.5px;font-weight:650;line-height:1.6;margin-bottom:8px}
+.wa{font-size:15px;color:var(--ok);font-weight:700}
+.wa small{color:var(--tx3);font-weight:400;display:block;font-size:13px;margin-top:4px;line-height:1.6}
+.wact{display:flex;gap:9px;margin-top:12px}
+.wact button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line2);
+  background:transparent;color:var(--tx2);font-size:14px;font-family:inherit}
+.wact button.pri{background:var(--ok);color:#fff;border-color:var(--ok)}
+.blank{text-align:center;padding:60px 20px;color:var(--tx3);font-size:15px;line-height:1.9}
+.blank .bi{font-size:34px;margin-bottom:8px}
+
+/* ---------- 底部导航 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-b);
+  backdrop-filter:blur(10px);z-index:50}
+.tabbar button{flex:1;background:none;border:none;padding:9px 0 8px;font-family:inherit;
+  color:var(--tx3);display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+.tabbar button i{font-style:normal;font-size:19px;line-height:1.2}
+.tabbar button span{font-size:11px;letter-spacing:.04em}
+.tabbar button.on{color:var(--tx)}
+.dot{position:absolute;top:6px;right:calc(50% - 22px);min-width:16px;height:16px;border-radius:8px;
+  background:var(--no);color:#fff;font-size:10px;font-weight:800;line-height:16px;
+  text-align:center;padding:0 4px;display:none}
+.dot.on{display:block}
+
+.end{text-align:center;padding:26px 10px 6px;color:var(--tx3);font-size:14px;line-height:1.85}
+.end p{color:var(--tx);font-size:17px;font-weight:700;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+

@@ -1,0 +1,11 @@
+{
+  "appId": "com.study.xigai",
+  "appName": "习概通关",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
